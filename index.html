@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Support Prompt Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-brain"></i> Enterprise Support Prompt Library</h1>
+                <p>Streamline your customer support with AI-powered prompt templates</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="library">
+                <i class="fas fa-book"></i> Prompt Library
+            </button>
+            <button class="nav-tab" data-tab="create">
+                <i class="fas fa-plus"></i> Create Prompt
+            </button>
+            <button class="nav-tab" data-tab="categories">
+                <i class="fas fa-tags"></i> Categories
+            </button>
+            <button class="nav-tab" data-tab="analytics">
+                <i class="fas fa-chart-bar"></i> Analytics
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Library Tab -->
+            <div class="tab-content active" id="library">
+                <div class="search-section">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search prompts...">
+                    </div>
+                    <div class="filter-section">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="priorityFilter">
+                            <option value="">All Priorities</option>
+                            <option value="high">High Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                        <button class="btn btn-secondary" id="clearFilters">
+                            <i class="fas fa-times"></i> Clear Filters
+                        </button>
+                    </div>
+                </div>
+
+                <div class="prompts-grid" id="promptsGrid">
+                    <!-- Prompts will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <!-- Create Prompt Tab -->
+            <div class="tab-content" id="create">
+                <div class="create-form">
+                    <h2>Create New Prompt</h2>
+                    <form id="promptForm">
+                        <div class="form-group">
+                            <label for="promptTitle">Title *</label>
+                            <input type="text" id="promptTitle" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promptCategory">Category *</label>
+                            <select id="promptCategory" required>
+                                <option value="">Select Category</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promptPriority">Priority</label>
+                            <select id="promptPriority">
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promptDescription">Description</label>
+                            <textarea id="promptDescription" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promptTemplate">Prompt Template *</label>
+                            <textarea id="promptTemplate" rows="8" required placeholder="Enter your prompt template here..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promptVariables">Variables (comma-separated)</label>
+                            <input type="text" id="promptVariables" placeholder="e.g., customer_name, issue_type, priority">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promptTags">Tags (comma-separated)</label>
+                            <input type="text" id="promptTags" placeholder="e.g., billing, technical, urgent">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Prompt
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="previewPrompt">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Categories Tab -->
+            <div class="tab-content" id="categories">
+                <div class="categories-section">
+                    <h2>Manage Categories</h2>
+                    <div class="category-form">
+                        <input type="text" id="newCategory" placeholder="Add new category">
+                        <button class="btn btn-primary" id="addCategory">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                    <div class="categories-list" id="categoriesList">
+                        <!-- Categories will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div class="tab-content" id="analytics">
+                <div class="analytics-section">
+                    <h2>Usage Analytics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalPrompts">0</h3>
+                                <p>Total Prompts</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalCategories">0</h3>
+                                <p>Categories</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="highPriorityPrompts">0</h3>
+                                <p>High Priority</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="mostUsedCategory">-</h3>
+                                <p>Most Used</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Prompt Modal -->
+    <div class="modal" id="promptModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="prompt-preview" id="promptPreview"></div>
+                <div class="prompt-actions">
+                    <button class="btn btn-primary" id="copyPrompt">
+                        <i class="fas fa-copy"></i> Copy Prompt
+                    </button>
+                    <button class="btn btn-secondary" id="editPrompt">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="btn btn-danger" id="deletePrompt">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export/Import Section -->
+    <div class="export-section">
+        <button class="btn btn-outline" id="exportPrompts">
+            <i class="fas fa-download"></i> Export
+        </button>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+        <button class="btn btn-outline" id="importPrompts">
+            <i class="fas fa-upload"></i> Import
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
